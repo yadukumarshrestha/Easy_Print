@@ -23,7 +23,7 @@
 
   if (!config.supabaseUrl || !config.anonKey) {
     if (!callbackError) {
-      showMessage("Owner sign-in is not configured yet. Add the Supabase project URL and publishable/anon key to your local web/config.js file. Never use a service_role or secret key here.");
+      showMessage("Owner sign-in is not ready yet. Add the Supabase publishable/anon key as the SUPABASE_ANON_KEY environment variable in Vercel for Production, then redeploy. No local server or config.js file is needed.");
     }
     return;
   }
