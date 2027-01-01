@@ -82,31 +82,67 @@ The zero rates are placeholders. Set real rates only after agreeing on the price
 Do not go live yet. Customer upload, job status, owner authentication, agent pairing, scheduled cleanup, and real printer operations are not implemented in this foundation commit. Those are later phases and must be tested before real documents are accepted.
 
 
-## Local owner invitation setup (Windows)
+## Vercel deployment and owner invitation setup
 
-The first owner invitation currently needs a local callback page. The repository includes an invitation/password setup handler in web/admin.html and web/admin.js.
+The customer page and owner invitation callback are served from the production Vercel domain. No local web server is required.
 
-1. Download the repository ZIP from GitHub and extract it on the Windows computer that will open the invitation email.
-2. In Supabase Dashboard, open Project Settings > API Keys. Copy the project's publishable key (or legacy anon key). Do not copy the secret/service_role key.
-3. In the extracted project, copy web/config.example.js to web/config.js.
-4. Edit web/config.js and set:
-   - supabaseUrl: https://ipuqkwtvqvowdccyvrod.supabase.co
-   - anonKey: your publishable/anon key
-   Keep config.js on your computer; it is excluded from Git.
-5. Open PowerShell in the extracted Easy_Print/web folder and run:
-   
-       py -m http.server 5500
+Production URL:
+- Customer page: https://easy-print-ten.vercel.app/
+- Owner page: https://easy-print-ten.vercel.app/admin.html
 
-6. Keep that terminal open. Visit http://localhost:5500/admin.html once to confirm the owner page loads.
-7. In Supabase Dashboard, open Authentication > URL Configuration:
-   - Site URL: http://localhost:5500
-   - Additional Redirect URLs: http://localhost:5500/** and http://127.0.0.1:5500/**
-   Save changes.
-8. In Authentication > Users, locate the pending invitation for the exact owner email. Use the resend-invitation option if available. If it cannot be resent, delete only that unconfirmed pending invite user, then use Add user > Send invitation again.
-9. Open the newest invitation email on the same Windows computer where the local server is running. Click the link once, promptly. It should land on localhost:5500 and forward the auth callback to admin.html, where the owner can set a password.
-10. After the password is set, open Authentication > Users and copy that user's UUID. Run the owner_profiles insert query from this setup guide.
+### Vercel environment variables
 
-Important:
-- localhost only works on the computer running the local server. If the email link opens on a phone or another computer, it will not reach this local page.
-- The invite token is one-time-use and expires according to the project's Email OTP Expiration setting (one hour by default).
-- Do not share the invitation URL, token, password, anon key, or any secret key in chat or screenshots.
+The Vercel project is connected to GitHub repository `yadukumarshrestha/Easy_Print`, with project root `web/`.
+
+Set these project environment variables in Vercel > Project > Settings > Environment Variables:
+
+| Name | Value | Environments |
+| --- | --- | --- |
+| `SUPABASE_URL` | `https://ipuqkwtvqvowdccyvrod.supabase.co` | Production, Preview, Development |
+| `SUPABASE_ANON_KEY` | Supabase publishable key (or legacy anon key) | Production, Preview, Development |
+
+The URL variable is already configured by the project setup. Add the publishable/anon key in Vercel. This key is intended for browser use and is protected by Supabase RLS. Never add a Supabase secret/service_role key to this variable or any client-visible configuration.
+
+After changing environment variables, redeploy the project so the new deployment receives them. The site reads them through `/api/config.js`; the browser does not need a committed config file.
+
+### Supabase Auth redirect URLs
+
+In Supabase Dashboard > Authentication > URL Configuration, set:
+
+- Site URL: `https://easy-print-ten.vercel.app`
+- Additional Redirect URL: `https://easy-print-ten.vercel.app/**`
+- Additional Redirect URL: `https://easy-print-ten.vercel.app/admin.html`
+
+Remove stale `http://localhost:3000` and any other local URLs that were added for this production app.
+
+When Supabase sends an invitation to the Site URL, the root page detects the one-time auth callback and forwards its fragment to `admin.html`. The owner page completes the invitation by allowing the invited user to set a password.
+
+### Send a fresh owner invitation
+
+1. Open Supabase Dashboard > Authentication > Users.
+2. Find the unconfirmed pending invitation for the owner email.
+3. Resend the invitation. If it cannot be resent, remove only that pending unconfirmed invitation and create it again with Add user > Send invitation.
+4. Open the newest invitation email and click its link promptly.
+5. It should open the Easy Print Vercel domain, then the owner setup page. Set a strong password there.
+6. Copy the invited user's UUID from Authentication > Users.
+7. Run this SQL in Supabase SQL Editor, replacing the placeholder email:
+
+   ```sql
+   insert into public.owner_profiles (user_id, role, is_active)
+   select id, 'owner', true
+   from auth.users
+   where email = 'OWNER_EMAIL'
+   on conflict (user_id)
+   do update set role = 'owner', is_active = true;
+   ```
+
+8. Open `https://easy-print-ten.vercel.app/admin.html` and sign in.
+
+### Invitation troubleshooting
+
+- `otp_expired`: resend the invitation and use only the newest email link once.
+- Redirecting to `localhost:3000`: the Supabase Site URL or invitation Redirect URL still points to localhost; change it to the Vercel production URL above.
+- Owner page says the publishable key is missing: add `SUPABASE_ANON_KEY` to Vercel and redeploy.
+- Owner account not authorized: run the owner_profiles SQL query after the invite has been accepted.
+
+Important: customer uploads, the owner job queue, agent pairing, and print execution are not production-ready yet. Do not accept real identity documents until the later phases are implemented and security-tested.
