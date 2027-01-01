@@ -21,10 +21,14 @@
 - [ ] ID-card crop/rotation/preview flow and final-output validation.
 
 ## Phase 4 — Owner dashboard
-- [ ] Owner login and protected job queue.
-- [ ] Job preview, approve/reject, delete, retry, and Printed OK.
+- [x] Owner login and protected job queue interface.
+- [x] Private signed previews for PDF/JPEG/PNG job files.
+- [x] Approve/reject, retry failed job, and Printed OK status actions.
+- [x] Realtime subscription with polling fallback.
+- [ ] Storage-aware delete/retention actions.
 - [ ] Rate, shop code, printer, and QR settings.
 - [ ] Daily summary and sound notification.
+- [ ] End-to-end acceptance test after customer upload functions are deployed.
 
 ## Phase 5 — Windows print agent
 - [ ] Secure pairing and job polling.
