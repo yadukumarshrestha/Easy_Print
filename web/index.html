@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Easy Print | Barahi Communication</title>
+  <meta name="description" content="Send your document or photo to Barahi Communication for printing.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">BP</div>
+    <div>
+      <p class="eyebrow">BARAHI COMMUNICATION</p>
+      <h1>Easy Print</h1>
+    </div>
+    <span class="header-tag">QR PRINT</span>
+  </header>
+
+  <main class="page-wrap">
+    <section class="intro">
+      <p class="eyebrow">PRINT FROM YOUR PHONE</p>
+      <h2>Upload. Review. Collect.</h2>
+      <p>Send your files securely to the shop. The shop team will check your request before printing.</p>
+    </section>
+
+    <section class="panel">
+      <form id="print-form">
+        <label for="shop-code">Shop code</label>
+        <input id="shop-code" name="shopCode" type="password" autocomplete="off" required maxlength="32" placeholder="Enter the code shown at the shop">
+
+        <label for="service-type">What would you like to print?</label>
+        <select id="service-type" name="serviceType" required>
+          <option value="document_photo">Document / Photo</option>
+          <option value="id_card">ID Card</option>
+          <option value="citizenship_paper">Citizenship Paper</option>
+        </select>
+
+        <div id="upload-standard">
+          <label for="files">Select PDF, JPG or PNG files</label>
+          <input id="files" name="files" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple required>
+        </div>
+
+        <div id="upload-id" class="hidden">
+          <label for="id-front">ID card front side</label>
+          <input id="id-front" name="idFront" type="file" accept="image/jpeg,image/png">
+          <label for="id-back">ID card back side (optional)</label>
+          <input id="id-back" name="idBack" type="file" accept="image/jpeg,image/png">
+          <p class="field-hint">The ID-card layout will be prepared for one A4 page. Final cropping and preview will be enabled in a later phase.</p>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="color-mode">Print color</label>
+            <select id="color-mode" name="colorMode">
+              <option value="bw">Black &amp; White</option>
+              <option value="color">Color</option>
+            </select>
+          </div>
+          <div>
+            <label for="copies">Copies</label>
+            <input id="copies" name="copies" type="number" min="1" max="20" value="1" required>
+          </div>
+        </div>
+
+        <div class="form-grid" id="document-options">
+          <div>
+            <label for="paper-size">Paper size</label>
+            <select id="paper-size" name="paperSize">
+              <option value="A4">A4</option>
+              <option value="A5">A5</option>
+              <option value="4x6">4 × 6 photo</option>
+            </select>
+          </div>
+          <div>
+            <label for="duplex-mode">Print sides</label>
+            <select id="duplex-mode" name="duplexMode">
+              <option value="simplex">One side</option>
+              <option value="manual_duplex">Both sides (manual flip)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>Price is confirmed by the server.</strong>
+          <p>Page count and total amount are calculated after upload using the shop's current rates. Please confirm the amount with the shop before printing.</p>
+        </div>
+
+        <div id="form-message" class="message" role="status" aria-live="polite">Online submission is not configured yet. The owner will enable it after the backend is ready.</div>
+        <button id="submit-button" type="submit" disabled>Submit print request</button>
+      </form>
+    </section>
+
+    <section id="receipt" class="panel hidden" aria-live="polite">
+      <p class="eyebrow">REQUEST RECEIVED</p>
+      <h2>Your print token</h2>
+      <p id="receipt-token" class="token"></p>
+      <p id="receipt-status"></p>
+      <p class="field-hint">Keep your token and tracking secret private. Do not share them with anyone except the shop.</p>
+    </section>
+
+    <footer>
+      <p>Barahi Communication and Suppliers Pvt. Ltd. · Shesmati, Kathmandu</p>
+      <a href="admin.html">Owner sign in</a>
+    </footer>
+  </main>
+</body>
+</html>
