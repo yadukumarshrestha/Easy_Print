@@ -146,3 +146,16 @@ When Supabase sends an invitation to the Site URL, the root page detects the one
 - Owner account not authorized: run the owner_profiles SQL query after the invite has been accepted.
 
 Important: customer uploads, the owner job queue, agent pairing, and print execution are not production-ready yet. Do not accept real identity documents until the later phases are implemented and security-tested.
+
+
+## Deploy secure customer upload
+
+1. In Supabase SQL Editor, run `supabase/migrations/202701010003_customer_upload_security.sql`.
+2. In Supabase Dashboard > Edge Functions > Secrets, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Use the project's service-role/secret key only here. Never put it in Vercel or browser code.
+3. Deploy the function from the repository root with Supabase CLI:
+   `supabase functions deploy create-print-job --no-verify-jwt`
+4. The customer page calls `/functions/v1/create-print-job` automatically through its runtime configuration.
+5. Ensure the single `shop_settings` row exists and its rates are correct. The shop code must be a long random value (at least 12 characters); only its bcrypt hash is stored.
+6. Test only with non-sensitive sample PDFs and images. Do not use real citizenship or identity documents until status tracking, deletion/retention, and end-to-end tests are complete.
+
+The upload endpoint currently supports document/photo and citizenship jobs. ID-card uploads are deliberately disabled until the front/back A4 composition and preview feature is implemented.
