@@ -1,6 +1,21 @@
 (() => {
   "use strict";
 
+  // Dashboard invitations use the project's Site URL as their fallback destination.
+  // If the email link lands on the customer homepage, forward the auth fragment
+  // unchanged to the owner page, which handles invite/password setup.
+  const authHash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const isAuthCallback =
+    authHash.has("access_token") ||
+    authHash.has("error_code") ||
+    authHash.get("type") === "invite" ||
+    authHash.get("type") === "recovery";
+
+  if (isAuthCallback) {
+    window.location.replace("admin.html" + window.location.hash);
+    return;
+  }
+
   const config = window.EASY_PRINT_CONFIG || {};
   const form = document.getElementById("print-form");
   const serviceType = document.getElementById("service-type");
