@@ -8,17 +8,18 @@
 - [ ] Run local setup checks and review the migration before deployment.
 
 ## Phase 2 — Supabase setup
-- [ ] Create Supabase project.
-- [ ] Apply migration and verify RLS/private bucket.
-- [ ] Create the first owner account manually.
-- [ ] Configure Edge Function secrets without committing them.
+- [x] Create Supabase project.
+- [x] Apply initial schema and verify RLS/private bucket.
+- [x] Create the first owner account manually.
+- [ ] Configure Edge Function secrets and deploy functions.
 
 ## Phase 3 — Customer flow
-- [ ] Shop-code validation and upload endpoint.
-- [ ] PDF page counting and image validation.
-- [ ] Server-side price calculation.
-- [ ] Job receipt and secure status tracking.
-- [ ] ID-card crop/rotation/preview flow and final-output validation.
+- [x] Shop-code validation and secure document/citizenship upload endpoint (pending deployment and SQL migration).
+- [x] PDF page counting and image signature validation (pending live tests).
+- [x] Server-side price calculation (pending live tests).
+- [ ] Secure job status tracking endpoint.
+- [ ] ID-card crop/rotation/preview and final A4 output.
+- [ ] Retention and end-to-end acceptance tests.
 
 ## Phase 4 — Owner dashboard
 - [x] Owner login and protected job queue interface.
