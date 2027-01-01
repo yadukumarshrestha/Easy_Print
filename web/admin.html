@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Owner Dashboard | Easy Print</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">BP</div>
+    <div>
+      <p class="eyebrow">BARAHI COMMUNICATION</p>
+      <h1>Owner Dashboard</h1>
+    </div>
+    <a class="header-link" href="index.html">Customer page</a>
+  </header>
+  <main class="page-wrap">
+    <section class="intro">
+      <p class="eyebrow">PRIVATE WORKSPACE</p>
+      <h2>Print order management</h2>
+      <p>Only invited, active shop accounts will be able to access customer jobs and files.</p>
+    </section>
+    <section class="panel">
+      <div id="admin-message" class="message" role="status" aria-live="polite">
+        Dashboard authentication is not configured yet. Public registration is intentionally disabled.
+      </div>
+      <form id="login-form" class="hidden">
+        <label for="owner-email">Owner email</label>
+        <input id="owner-email" type="email" autocomplete="username" required>
+        <label for="owner-password">Password</label>
+        <input id="owner-password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
