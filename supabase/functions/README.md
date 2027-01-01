@@ -1,45 +1,54 @@
 # Supabase Edge Functions
 
-This folder will contain the server-side API. Customer and agent requests must not write directly to application tables or Storage.
+Customer and agent requests must not write directly to application tables or Storage.
+
+## Implemented: create-print-job
+
+Deploy `supabase/functions/create-print-job/index.ts` as the `create-print-job` Edge Function. It:
+- Verifies the shop code against the bcrypt hash stored in `shop_settings`.
+- Applies a server-side IP-hash rate limit (5 attempts per 10 minutes).
+- Accepts document/photo and citizenship requests only; ID-card processing remains disabled until the A4 composition and preview workflow is implemented.
+- Checks PDF/JPEG/PNG file signatures, declared MIME type, file size and file count.
+- Parses PDFs server-side and counts actual pages (maximum 200 pages total).
+- Reads current shop rates and calculates the total on the server.
+- Stores originals only in the private `easy-print-private` bucket.
+- Returns a one-time token containing the job ID and random tracking secret. Only the SHA-256 hash of the secret is stored.
+
+### Required Edge Function secrets
+
+Set these in Supabase Dashboard > Edge Functions > Secrets:
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+
+The service-role key must never be added to Vercel, the browser, or GitHub.
+
+### Deploy
+
+After applying migrations 001, 002 and 003:
+```sh
+supabase functions deploy create-print-job --no-verify-jwt
+```
+
+The function deliberately does not require a Supabase user JWT because customers are anonymous. All privileged database/storage work uses the Edge Function's service-role secret. CORS is restricted to the production site and local development origins.
+
+Do not accept real citizenship or identity documents until upload, deletion/retention, tracking, and security tests have been completed.
 
 ## Planned endpoints
 
-### create-print-job
-- Accept multipart form data from the customer page.
-- Validate shop code, service type, options, file count, MIME signatures, and 10 MB per-file limit.
-- Parse PDF files and count pages on the server.
-- Validate the ID-card output and citizenship-paper file rules.
-- Read active shop rates, calculate the amount on the server, upload to the private bucket, and create the job.
-- Return a job ID and a high-entropy tracking secret once. Store only a hash of that secret.
-
 ### get-job-status
 - Accept job ID and tracking secret.
-- Compare the supplied secret with the stored hash using a safe server-side verification routine.
-- Return only status, safe status text, and the amount due. Never return Storage paths or signed file URLs.
+- Compare the supplied secret with the stored hash.
+- Return only status, safe status text, and amount due. Never return Storage paths or signed file URLs.
 
 ### owner-job-action
 - Require a valid Supabase Auth user and an active owner_profiles row.
 - Validate each allowed status transition.
-- Support approve, reject, delete, mark printed, and retry.
 - Write a minimal job_events audit row.
 
 ### agent-poll / agent-job-result
 - Require a revocable, shop-scoped agent credential.
 - Allow the agent to claim only approved jobs for its shop.
-- Use short-lived file access; never expose the service-role key to the agent.
-- Record print started, success, or a safe failure code.
+- Use short-lived file access.
 
 ### cleanup-expired-jobs
-- Run on a server schedule.
-- Delete expired objects from the private Storage bucket and then delete/mark corresponding database rows safely.
-- Apply the retention rules in docs/SECURITY.md even when the shop PC is offline.
-
-## Function implementation requirements
-
-- Read service secrets only from Edge Function environment variables.
-- Use strict CORS allowlists for deployed frontend origins.
-- Apply request size limits and rate limits.
-- Do not trust client-supplied page_count, unit price, total price, status, or storage path.
-- Do not return stack traces, SQL errors, or private file details to customers.
-- Do not log file content, personal identity data, or tracking secrets.
-- Validate all state transitions and authorization on the server.
+- Run on a server schedule and delete expired Storage objects and database records.
