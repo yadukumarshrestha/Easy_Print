@@ -80,3 +80,33 @@ The zero rates are placeholders. Set real rates only after agreeing on the price
 ## Important production warning
 
 Do not go live yet. Customer upload, job status, owner authentication, agent pairing, scheduled cleanup, and real printer operations are not implemented in this foundation commit. Those are later phases and must be tested before real documents are accepted.
+
+
+## Local owner invitation setup (Windows)
+
+The first owner invitation currently needs a local callback page. The repository includes an invitation/password setup handler in web/admin.html and web/admin.js.
+
+1. Download the repository ZIP from GitHub and extract it on the Windows computer that will open the invitation email.
+2. In Supabase Dashboard, open Project Settings > API Keys. Copy the project's publishable key (or legacy anon key). Do not copy the secret/service_role key.
+3. In the extracted project, copy web/config.example.js to web/config.js.
+4. Edit web/config.js and set:
+   - supabaseUrl: https://ipuqkwtvqvowdccyvrod.supabase.co
+   - anonKey: your publishable/anon key
+   Keep config.js on your computer; it is excluded from Git.
+5. Open PowerShell in the extracted Easy_Print/web folder and run:
+   
+       py -m http.server 5500
+
+6. Keep that terminal open. Visit http://localhost:5500/admin.html once to confirm the owner page loads.
+7. In Supabase Dashboard, open Authentication > URL Configuration:
+   - Site URL: http://localhost:5500
+   - Additional Redirect URLs: http://localhost:5500/** and http://127.0.0.1:5500/**
+   Save changes.
+8. In Authentication > Users, locate the pending invitation for the exact owner email. Use the resend-invitation option if available. If it cannot be resent, delete only that unconfirmed pending invite user, then use Add user > Send invitation again.
+9. Open the newest invitation email on the same Windows computer where the local server is running. Click the link once, promptly. It should land on localhost:5500 and forward the auth callback to admin.html, where the owner can set a password.
+10. After the password is set, open Authentication > Users and copy that user's UUID. Run the owner_profiles insert query from this setup guide.
+
+Important:
+- localhost only works on the computer running the local server. If the email link opens on a phone or another computer, it will not reach this local page.
+- The invite token is one-time-use and expires according to the project's Email OTP Expiration setting (one hour by default).
+- Do not share the invitation URL, token, password, anon key, or any secret key in chat or screenshots.
