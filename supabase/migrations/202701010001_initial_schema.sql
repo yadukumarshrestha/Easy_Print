@@ -16,7 +16,7 @@ $$;
 
 create table if not exists public.owner_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  role text not null default 'owner' check (role in ('owner', 'operator')),
+  role text not null default 'owner' check (role = 'owner'),
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
@@ -32,6 +32,7 @@ as $$
     select 1
     from public.owner_profiles p
     where p.user_id = (select auth.uid())
+      and p.role = 'owner'
       and p.is_active = true
   );
 $$;
