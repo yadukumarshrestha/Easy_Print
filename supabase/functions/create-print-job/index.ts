@@ -77,7 +77,10 @@ Deno.serve(async (req) => {
     const { data: allowed, error: rateError } = await supabase.rpc("consume_upload_rate_limit", {
       p_ip_hash: ipHash,
     });
-    if (rateError || allowed !== true) {
+    if (rateError) {
+      return json(503, { error: "The secure upload service is temporarily unavailable." }, origin);
+    }
+    if (allowed !== true) {
       return json(429, { error: "Too many attempts. Please wait 10 minutes and try again." }, origin);
     }
 
@@ -95,7 +98,10 @@ Deno.serve(async (req) => {
     const { data: codeValid, error: codeError } = await supabase.rpc("verify_shop_code", {
       p_code: shopCode,
     });
-    if (codeError || codeValid !== true) {
+    if (codeError) {
+      return json(503, { error: "The secure upload service is temporarily unavailable." }, origin);
+    }
+    if (codeValid !== true) {
       return json(403, { error: "The shop code is incorrect or the shop is not accepting requests." }, origin);
     }
 
