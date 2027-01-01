@@ -24,6 +24,9 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q agent
 
+      - name: Run printer-agent unit tests
+        run: python -m unittest discover -s agent/tests -v
+
       - name: Check frontend JavaScript syntax
         run: |
           node --check web/app.js
