@@ -51,6 +51,42 @@
         <button type="submit">Sign in</button>
       </form>
     </section>
+
+    <section id="owner-dashboard" class="hidden" aria-live="polite">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">LIVE WORK QUEUE</p>
+          <h2>Print jobs</h2>
+          <p class="field-hint">New customer requests appear here automatically.</p>
+        </div>
+        <button id="refresh-jobs" class="secondary-button" type="button">Refresh</button>
+      </div>
+      <div class="queue-stats">
+        <div class="stat-card"><strong id="pending-count">0</strong><span>Pending</span></div>
+        <div class="stat-card"><strong id="active-count">0</strong><span>In progress</span></div>
+        <div class="stat-card"><strong id="completed-count">0</strong><span>Completed</span></div>
+      </div>
+      <div class="queue-toolbar">
+        <label for="job-filter">Show jobs</label>
+        <select id="job-filter">
+          <option value="all">All jobs</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="queued">Queued</option>
+          <option value="printing">Printing</option>
+          <option value="failed">Failed</option>
+          <option value="completed">Completed</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div id="jobs-message" class="message" role="status">Loading jobs…</div>
+      <div id="jobs-list" class="jobs-list"></div>
+      <div class="notice">
+        <strong>Printer connection</strong>
+        <p>Online printing, printer selection and manual duplex controls will be enabled after the Windows Print Agent is securely paired with this shop.</p>
+      </div>
+      <button id="owner-sign-out" class="signout-button" type="button">Sign out</button>
+    </section>
   </main>
 </body>
 </html>
