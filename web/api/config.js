@@ -13,7 +13,7 @@ module.exports = function handler(_req, res) {
   const payload = {
     supabaseUrl,
     anonKey,
-    createJobEndpoint: supabaseUrl ? supabaseUrl.replace(/\\/$/, "") + "/functions/v1/create-print-job" : "",
+    createJobEndpoint: supabaseUrl ? supabaseUrl.replace(/\/$/, "") + "/functions/v1/create-print-job" : "",
     jobStatusEndpoint: "",
     ownerDashboardEnabled: Boolean(supabaseUrl && anonKey)
   };
