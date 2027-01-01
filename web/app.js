@@ -106,7 +106,7 @@
       }
 
       document.getElementById("receipt-token").textContent = result.jobToken || result.jobId || "Received";
-      document.getElementById("receipt-status").textContent = result.statusMessage || "Your request is waiting for shop approval.";
+      document.getElementById("receipt-status").textContent = (result.statusMessage || "Your request is waiting for shop approval.") + (Number.isFinite(Number(result.pageCount)) ? " Pages: " + result.pageCount + ". Copies: " + result.copies + ". Estimated total: NPR " + Number(result.totalPrice).toFixed(2) + "." : "");
       receipt.classList.remove("hidden");
       form.reset();
       updateServiceFields();
