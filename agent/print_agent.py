@@ -27,7 +27,11 @@ def discover_printers() -> list[dict[str, Any]]:
 
     flags = win32print.PRINTER_ENUM_LOCAL | win32print.PRINTER_ENUM_CONNECTIONS
     entries = win32print.EnumPrinters(flags, None, 2)
-    default_name = win32print.GetDefaultPrinter()
+    try:
+        default_name = win32print.GetDefaultPrinter()
+    except Exception:
+        # A Windows PC may have printers installed but no default printer selected.
+        default_name = ""
 
     printers: list[dict[str, Any]] = []
     for entry in entries:
