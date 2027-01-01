@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#102a43">
   <title>Owner Dashboard | Easy Print</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="admin.js"></script>
 </head>
@@ -24,11 +25,25 @@
       <h2>Print order management</h2>
       <p>Only invited, active shop accounts will be able to access customer jobs and files.</p>
     </section>
+
     <section class="panel">
       <div id="admin-message" class="message" role="status" aria-live="polite">
-        Dashboard authentication is not configured yet. Public registration is intentionally disabled.
+        Checking secure owner sign-in configuration…
       </div>
+
+      <form id="password-setup-form" class="hidden">
+        <p class="eyebrow">FIRST-TIME SETUP</p>
+        <h2>Create your owner password</h2>
+        <label for="new-owner-password">New password</label>
+        <input id="new-owner-password" type="password" autocomplete="new-password" minlength="12" required>
+        <label for="confirm-owner-password">Confirm new password</label>
+        <input id="confirm-owner-password" type="password" autocomplete="new-password" minlength="12" required>
+        <p class="field-hint">Use at least 12 characters. Do not reuse your email password.</p>
+        <button type="submit">Set owner password</button>
+      </form>
+
       <form id="login-form" class="hidden">
+        <p class="eyebrow">OWNER SIGN IN</p>
         <label for="owner-email">Owner email</label>
         <input id="owner-email" type="email" autocomplete="username" required>
         <label for="owner-password">Password</label>
