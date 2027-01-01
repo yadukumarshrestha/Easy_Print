@@ -11,8 +11,9 @@ The public Supabase Free plan currently lists:
 - 50,000 monthly active users
 - Up to 2 active free projects
 - Free projects may pause after about one week with too little database activity
+- Automatic database backups are not included in the Free plan
 
-A paused project retains its data and settings and can be resumed from the Supabase Dashboard. Activity may help avoid pausing, but does not guarantee it will stay active. Free plan availability and quotas can change; check the official pricing page before relying on a limit.
+A paused project retains its data and settings and can be resumed from the Supabase Dashboard. Activity may help avoid pausing, but does not guarantee it will stay active. Because the Free plan has no automatic backups, keep customer files only for the minimum required retention period and do not treat it as a long-term document archive. Free plan availability and quotas can change; check the official pricing page before relying on a limit.
 
 Official references:
 - https://supabase.com/pricing
