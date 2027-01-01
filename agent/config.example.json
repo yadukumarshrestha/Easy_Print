@@ -1,0 +1,9 @@
+{
+  "api_base_url": "",
+  "shop_id": "",
+  "agent_token": "",
+  "preferred_printer": "",
+  "poll_interval_seconds": 5,
+  "temporary_directory": "C:/EasyPrint/spool",
+  "sumatra_pdf_path": ""
+}
