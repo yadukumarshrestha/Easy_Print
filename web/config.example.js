@@ -1,9 +1,9 @@
-// Copy this file to config.js after the Supabase project and Edge Functions exist.
-// The anon/publishable key is intended for browser use. NEVER put service_role here.
+// Copy this file to config.js for local development.
+// Use the project URL and anon/publishable key only.
+// NEVER put a service_role or secret key in this browser file.
 window.EASY_PRINT_CONFIG = {
-  supabaseUrl: "",
-  anonKey: "",
+  supabaseUrl: "https://YOUR_PROJECT_REF.supabase.co",
+  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
   createJobEndpoint: "",
-  jobStatusEndpoint: "",
-  ownerDashboardEnabled: false
+  jobStatusEndpoint: ""
 };
