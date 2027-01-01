@@ -1,0 +1,27 @@
+# Supabase CLI local project configuration.
+# Link this project with the Supabase CLI after creating the hosted project.
+project_id = "easy-print"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5500"
+additional_redirect_urls = ["http://127.0.0.1:5500"]
